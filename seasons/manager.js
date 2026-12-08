@@ -59,6 +59,7 @@ function clearTheme() {
 		document.documentElement.classList.remove(state.themeClass);
 	}
 	document.documentElement.classList.remove("halloween-palette");
+	document.documentElement.classList.remove("christmas-palette");
 	state.themeClass = "";
 }
 
@@ -76,10 +77,17 @@ function updateToggle() {
 	}
 	state.toggle.hidden = false;
 	state.toggle.textContent = state.active
-		? "Return to normal"
+		? `Return to normal (${state.season.name})`
 		: `Enable ${state.season.name}`;
 	state.toggle.classList.toggle("normal-preview", state.active);
-	state.toggle.classList.toggle("halloween-preview", !state.active);
+	state.toggle.classList.toggle(
+		"halloween-preview",
+		!state.active && state.season.name === "Halloween",
+	);
+	state.toggle.classList.toggle(
+		"christmas-preview",
+		!state.active && state.season.name === "Christmas",
+	);
 	state.toggle.onclick = () => {
 		if (state.active) deactivateSeason();
 		else activateSeason(state.season);

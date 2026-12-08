@@ -469,6 +469,12 @@ window.maximized#updates ul {
 #status .window-content {
 	padding-bottom: 200px;
 }
+.status-video {
+	display: block;
+	width: 100%;
+	max-height: 240px;
+	margin: 1rem 0 0;
+}
 
 /* #todo */
 #todo {
@@ -503,6 +509,19 @@ window.maximized#updates ul {
 	left: -100px;
 	bottom: -10px;
 	width: 300px;
+	color: var(--text);
+}
+#lastfm-window a {
+	color: var(--link);
+}
+#lastfm-window window-controls button {
+	background-color: var(--interactive-background-light);
+	color: var(--text);
+	border-color: var(--interactive-border-light);
+}
+#lastfm-window window-controls button:hover {
+	background-color: var(--interactive-background-dark);
+	border-color: var(--interactive-border-dark);
 }
 #listening {
 	width: 100%;
@@ -547,6 +566,51 @@ window.maximized#updates ul {
 	padding-top: 0.25rem;
 }
 
+/* music group */
+/* #music-highlights-window */
+#music-highlights-window {
+	width: 33.333%;
+}
+#music-highlights-list li {
+	border-bottom: 1px solid var(--interactive-border-dark);
+}
+.music-card {
+	background-color: var(--window-background);
+	border: 2px solid var(--window-border-light);
+	color: var(--text);
+	padding: 0;
+	margin: 0;
+}
+.music-card a {
+	display: block;
+	color: var(--link);
+	transition:
+		background-color 0.2s ease,
+		color 0.2s ease;
+}
+.music-card a:hover,
+.music-card a:focus-visible {
+	background-color: var(--link-hover);
+	color: var(--window-background);
+	text-decoration: underline;
+}
+.music-card a > div {
+	display: flex;
+	align-items: stretch;
+	gap: 1rem;
+}
+.music-card img {
+	display: block;
+	flex: 0 0 auto;
+	width: 5rem;
+	height: 5rem;
+	object-fit: cover;
+}
+.music-card h3 {
+	align-self: center;
+	margin: 0;
+}
+
 /* stuff group */
 /* #guestbook */
 #guestbook iframe {
@@ -563,7 +627,7 @@ window.maximized#guestbook iframe {
 
 /* etc group */
 #etc-group > window {
-	flex: 1 1 0;
+	flex: 1 1 auto;
 }
 
 /* banner */
@@ -650,9 +714,10 @@ aerial-banner ul {
 	}
 }
 @media (max-width: 900px) {
-	/* #info-group and #site-group */
+	/* groups */
 	#info-group,
-	#site-group {
+	#site-group,
+	#etc-group {
 		flex-direction: column;
 	}
 	/* #lastfm-window */

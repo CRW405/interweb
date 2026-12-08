@@ -1,4 +1,5 @@
 import { readableText } from "./colors.js";
+import albums from "./albums.js";
 
 const audio = document.querySelector("#music-audio");
 const title = document.querySelector("#music-title");
@@ -12,62 +13,6 @@ const visualizer = document.querySelector("#music-visualizer");
 const visualizerStatus = document.querySelector("#music-visualizer-status");
 const albumSelect = document.querySelector("#music-album");
 const cover = document.querySelector("#music-cover");
-
-const albums = [
-	{
-		title: "Other",
-		tracks: ["WRLD - CASTCADIA.mp3", "soundboy - Accelio.mp3"],
-	},
-	{
-		title: "Easy Delivery Co. OST",
-		folder: "Easy_Delivery_Co_OST",
-		cover: "Easy_Delivery_Co_OST.webp",
-		tracks: [
-			"01 - SOHAOYING - Easy Delivery Co. OST - Rainless.mp3",
-			"02 - pr0te - Easy Delivery Co. OST - Same Day Delivery.mp3",
-			"03 - SOHAOYING - Easy Delivery Co. OST - Rainless (Hum).mp3",
-			"04 - pr0te - Easy Delivery Co. OST - Parcel Dreams.mp3",
-			"05 - SOHAOYING - Easy Delivery Co. OST - Shut Down.mp3",
-			"06 - SOHAOYING - Easy Delivery Co. OST - Rest.mp3",
-			"07 - SOHAOYING - Easy Delivery Co. OST - Chilling on Company Time.mp3",
-			"08 - SOHAOYING - Easy Delivery Co. OST - Snowdrifting.mp3",
-			"09 - SOHAOYING - Easy Delivery Co. OST - Cruising.mp3",
-			"10 - SOHAOYING - Easy Delivery Co. OST - Factory Settings.mp3",
-			"11 - SOHAOYING - Easy Delivery Co. OST - Are Auroras Real.mp3",
-			"12 - SOHAOYING - Easy Delivery Co. OST - Easily Delivered or Whatever.mp3",
-			"13 - SOHAOYING - Easy Delivery Co. OST - Roadside Mud.mp3",
-			"14 - pr0te - Easy Delivery Co. OST - Track & Trace.mp3",
-			"15 - pr0te - Easy Delivery Co. OST - Sunset Logistics.mp3",
-			"16 - pr0te - Easy Delivery Co. OST - Final Dispatch.mp3",
-			"17 - pr0te - Easy Delivery Co. OST - Subzero Shipping.mp3",
-			"18 - pr0te - Easy Delivery Co. OST - Sender Unknown.mp3",
-			"19 - pr0te - Easy Delivery Co. OST - Freight Across The Galaxy.mp3",
-			"20 - pr0te - Easy Delivery Co. OST - Lost Goods.mp3",
-			"21 - pr0te - Easy Delivery Co. OST - Kei Thx Bye.mp3",
-			"22 - SOHAOYING - Easy Delivery Co. OST - It's No Problem.mp3",
-		],
-	},
-	{
-		title: "Past Curfew",
-		folder: "Midwest Post Death - Past Curfew",
-		cover: "Past_Curfew.png",
-		tracks: [
-			"01 - Midwest Post Death - ☆.mp3",
-			"02 - Midwest Post Death - fawn.mp3",
-			"03 - Midwest Post Death - akhet.mp3",
-			"04 - Midwest Post Death - letch.mp3",
-			"05 - Midwest Post Death - eidolon.mp3",
-			"06 - Midwest Post Death - xoanon.mp3",
-			"07 - Midwest Post Death - past curfew.mp3",
-			"08 - Midwest Post Death - ＊played for one＊.mp3",
-			"09 - Midwest Post Death - firewatch.mp3",
-			"10 - Midwest Post Death - chiro my love.mp3",
-			"11 - Midwest Post Death - petal.mp3",
-			"12 - Midwest Post Death - puso.mp3",
-			"13 - Midwest Post Death - trainspotting.mp3",
-		],
-	},
-];
 
 if (
 	audio &&
@@ -222,7 +167,8 @@ if (
 		const barWidth = (sideWidth - gap * (bands - 1)) / bands;
 		const colors = getComputedStyle(document.documentElement);
 		const background =
-			colors.getPropertyValue("--window-background").trim() || "#fff";
+			colors.getPropertyValue("--interactive-background-dark").trim() ||
+			"#c0c0c0";
 		const dark = colors.getPropertyValue("--window-border-dark").trim();
 		const light = colors.getPropertyValue("--window-border-light").trim();
 		const key = `${background}|${dark}|${light}`;

@@ -1,0 +1,16 @@
+export const theme = {
+	"--window-background": "#123a2b",
+	"--window-border-light": "#c52b36",
+	"--window-border-dark": "#7d1721",
+	"--interactive-background-light": "#1f5940",
+	"--interactive-background-dark": "#143d2d",
+	"--interactive-border-light": "#e6bd52",
+	"--interactive-border-dark": "#8f2630",
+	"--interactive-select": "#a72c38",
+	"--text": "#f0e9ce",
+	"--text-grey": "#d7d0b4",
+	"--text-light": "#fff9e8",
+	"--link": "#f1d36b",
+	"--link-hover": "#ff9b86",
+	"--danger": "#ff625d",
+};

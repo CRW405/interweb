@@ -3,6 +3,8 @@
 import { resetTheme, themeElementFromImage } from "./imageTheme.js";
 import { applyTheme } from "./colors.js";
 import { theme as halloweenTheme } from "../seasons/halloween/theme.js";
+import { theme as christmasTheme } from "../seasons/christmas/theme.js";
+import wallpapers from "./wallpapers.js";
 
 const wallpaperWindow = document.querySelector("#wallpaper-window");
 const wallpaperSelect = wallpaperWindow?.querySelector("#wallpaper-select");
@@ -11,15 +13,6 @@ const themeMode = wallpaperWindow?.querySelectorAll(
 	'input[name="wallpaper-theme"]',
 );
 const status = wallpaperWindow?.querySelector("#wallpaper-status");
-
-const wallpapers = [
-	["Ascent", "./medias/bg/Ascent.jpg"],
-	["Animated Grid", "./medias/bg/animgridbg.gif"],
-	["Animated Grid (50%)", "./medias/bg/animgridbg50.gif"],
-	["Bliss", "./medias/bg/bliss.jpg"],
-	["Grid", "./medias/bg/gridbg.jpg"],
-	["Halloween", "./seasons/halloween/assets/halloween.jpg"],
-];
 
 let customWallpaperUrl = null;
 let themeRequest = 0;
@@ -42,6 +35,16 @@ function setWallpaper(source) {
 	root.style.setProperty("--wallpaper-position", tiles ? "top left" : "center");
 }
 
+function addSeasonStylesheet(path) {
+	const href = new URL(path, import.meta.url).href;
+	if (document.querySelector(`link[data-season-stylesheet="${href}"]`)) return;
+	const link = document.createElement("link");
+	link.rel = "stylesheet";
+	link.href = href;
+	link.dataset.seasonStylesheet = href;
+	document.head.append(link);
+}
+
 async function applySelectedTheme() {
 	const source = wallpaperSelect?.selectedOptions[0]?.dataset.source;
 	if (!source) return;
@@ -53,10 +56,22 @@ async function applySelectedTheme() {
 		"halloween-palette",
 		selectedTheme === "halloween",
 	);
+	document.documentElement.classList.toggle(
+		"christmas-palette",
+		selectedTheme === "christmas",
+	);
 
 	if (selectedTheme === "halloween") {
+		addSeasonStylesheet("../seasons/halloween/halloween.css");
 		applyTheme(halloweenTheme);
 		setStatus("Using the Halloween color theme.");
+		return;
+	}
+
+	if (selectedTheme === "christmas") {
+		addSeasonStylesheet("../seasons/christmas/christmas.css");
+		applyTheme(christmasTheme);
+		setStatus("Using the Christmas color theme.");
 		return;
 	}
 
@@ -84,7 +99,7 @@ function selectWallpaper(source) {
 }
 
 if (wallpaperWindow && wallpaperSelect && wallpaperFile) {
-	for (const [name, source] of wallpapers) {
+	for (const { name, source } of wallpapers) {
 		const option = new Option(name, source);
 		option.dataset.source = source;
 		wallpaperSelect.append(option);
@@ -120,6 +135,7 @@ if (wallpaperWindow && wallpaperSelect && wallpaperFile) {
 		);
 		if (defaultOption) defaultOption.checked = true;
 		document.documentElement.classList.remove("halloween-palette");
+		document.documentElement.classList.remove("christmas-palette");
 		resetTheme();
 		setStatus("Using the default theme.");
 	}
@@ -130,9 +146,6 @@ if (wallpaperWindow && wallpaperSelect && wallpaperFile) {
 
 	document.addEventListener("seasons:statechange", (event) => {
 		seasonalEffectsActive = event.detail.active;
-		const halloweenOption = wallpaperWindow.querySelector(
-			'input[name="wallpaper-theme"][value="halloween"]',
-		);
 		const selectedTheme = wallpaperWindow.querySelector(
 			'input[name="wallpaper-theme"]:checked',
 		)?.value;
@@ -140,12 +153,16 @@ if (wallpaperWindow && wallpaperSelect && wallpaperFile) {
 			chooseDefaultTheme();
 			return;
 		}
-		if (
-			event.detail.name === "Halloween" &&
-			halloweenOption &&
-			selectedTheme === "default"
-		) {
-			halloweenOption.checked = true;
+		if (selectedTheme === "default") {
+			const seasonOption = {
+				Halloween: wallpaperWindow.querySelector(
+					'input[name="wallpaper-theme"][value="halloween"]',
+				),
+				Christmas: wallpaperWindow.querySelector(
+					'input[name="wallpaper-theme"][value="christmas"]',
+				),
+			}[event.detail.name];
+			if (seasonOption) seasonOption.checked = true;
 		}
 	});
 
